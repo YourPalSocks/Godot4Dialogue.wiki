@@ -16,7 +16,7 @@ basic_chunk:
 > A dialogue chunk containing a line of dialogue, the Label is `basic_chunk`.
 
 ### Text
-The **Text** of a Dialogue Object is the core of the object, being the lines that are ultimatly displayed on-screen. The text section must be a list of strings. Arrays in YAML are denoted as indented lines starting with a hypen (-). Use the `text` key to denote the text array of an object.
+The **Text** of a Dialogue Object is the core of the object, being the lines that are ultimately displayed on-screen. The text section must be a list of strings. Arrays in YAML are denoted as indented lines starting with a hyphen (-). Use the `text` key to denote the text array of an object.
 ```yaml
 tutorial:
   text:
@@ -24,6 +24,20 @@ tutorial:
     - 'Hints will show up like this in the window below'
 ```
 > A dialogue chunk containing 2 lines of dialogue. `text` is a child of the chunk labeled `tutorial`. 
+#### Speaker text
+Each line of `text` can be given a 'speaker' prefix, that displays that prefix in a separate box above the main dialogue box. This is most commonly used to show who is speaking the line of dialogue. The Speaker is split from the rest of the line of dialogue by using a single colon (:) as such:
+- `<Speaker>:<Text>`
+
+This splitting process is automatically taken care of in the Dialogue Manager class.
+```yaml
+tutorial_speaker:
+  text:
+    - 'Narrator:Welcome to my super awesome game!'
+    - 'Narrator:Hints will show up like this in the window below'
+```
+> The same dialogue chunk seen above, but each line now has the `Narrator` speaker prefix, separated by a colon (:).
+
+Assigning a speaker is totally optional. If no colon could be found, the Dialogue Manager will automatically assign an empty speaker.
 
 ### Options
 The **Options** of a dialogue object change different settings of the object. Currently, the only built-in option type is Event (described in the next section). Use the `options` key to denote the options dictionary of an object.
@@ -100,7 +114,7 @@ dramatic_pause:
 ### Choice Event
 **Choice events** use the built-in [`Choice Box`](https://github.com/YourPalSocks/Godot4Dialogue/wiki/API#ChoiceBox) to prompt the user to select a dialogue option between a set amount. Choice events are the most powerful built-in event, allowing what would be a linear dialogue sequence to become a sprawling tree. To denote a Choice event, use the 'Choice' event `type`.
 
-Choice events are different in that they are loaded as seperate chunks all together, with their own format to follow:
+Choice events are different in that they are loaded as separate chunks all together, with their own format to follow:
 ```yaml
 test_choice:
   choices:
