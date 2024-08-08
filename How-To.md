@@ -98,7 +98,7 @@ dramatic_pause:
 > A dialogue object labeled `dramatic_pause` with a Wait event. After the `Luke...` line is typed out, the next line cannot be loaded for 3 seconds.
 
 ### Choice Event
-**Choice events** use the built-in [`Choice Box`](https://github.com/YourPalSocks/Godot4Dialogue/wiki/API#ChoiceBox) to give the user a select a dialogue option between a set amount. Choice events are the most powerful built-in event, allowing what would be a linear dialogue sequence to become a sprawling tree. To denote a Choice event, use the 'Choice' event `type`.
+**Choice events** use the built-in [`Choice Box`](https://github.com/YourPalSocks/Godot4Dialogue/wiki/API#ChoiceBox) to prompt the user to select a dialogue option between a set amount. Choice events are the most powerful built-in event, allowing what would be a linear dialogue sequence to become a sprawling tree. To denote a Choice event, use the 'Choice' event `type`.
 
 Choice events are different in that they are loaded as seperate chunks all together, with their own format to follow:
 ```yaml
