@@ -146,3 +146,21 @@ test:
       type: 'Choice'
       name: 'test_choice'
 ```
+### Multiple Events
+As mentioned above, multiple events can occur during the same dialogue chunk. To do so, you can list the events under the options key, using the required properties of each event as described above. Each subsequent event will require it's key to be unique, as per the YAML standard. As of v1.0.1 this has now been accounted for by instead making sure the option contains the word "event".
+```yaml
+test:
+  text: 
+    - 'Me::This is text'
+    - 'Me::Test text'
+    - 'Text?'
+  options:
+    event:
+      type: 'Wait'
+      line: 2
+      time: 2
+    event1:
+      type: 'Choice'
+      name: 'test_choice'
+```
+> A dialgoue chunk that waits on line 2, then displays a choice at the end of line 3.
