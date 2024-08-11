@@ -25,15 +25,15 @@ tutorial:
 ```
 > A dialogue chunk containing 2 lines of dialogue. `text` is a child of the chunk labeled `tutorial`. 
 #### Speaker text
-Each line of `text` can be given a 'speaker' prefix, that displays that prefix in a separate box above the main dialogue box. This is most commonly used to show who is speaking the line of dialogue. The Speaker is split from the rest of the line of dialogue by using a single colon (:) as such:
+Each line of `text` can be given a 'speaker' prefix, that displays that prefix in a separate box above the main dialogue box. This is most commonly used to show who is speaking the line of dialogue. The Speaker is split from the rest of the line of dialogue by using a double colon (::) as such:
 - `<Speaker>:<Text>`
 
 This splitting process is automatically taken care of in the Dialogue Manager class.
 ```yaml
 tutorial_speaker:
   text:
-    - 'Narrator:Welcome to my super awesome game!'
-    - 'Narrator:Hints will show up like this in the window below'
+    - 'Narrator::Welcome to my super awesome game!'
+    - 'Narrator::Hints will show up like this in the window below'
 ```
 > The same dialogue chunk seen above, but each line now has the `Narrator` speaker prefix, separated by a colon (:).
 
@@ -138,8 +138,8 @@ A choice event must have 3 properties:
 ```yaml
 test:
   text: 
-    - 'Me:This is text'
-    - 'Me:Test text'
+    - 'Me::This is text'
+    - 'Me::Test text'
     - 'Text?'
   options:
     event:
